@@ -10,7 +10,7 @@ const itemD = id => S.docs["item-"+id] || {};
 const feito = it => itemD(it.id).st==="ok";
 function atual(){ return ITENS.find(i=>itemD(i.id).st==="and") || ITENS.find(i=>!feito(i)) || null; }
 const horasFeitas = (k) => ITENS.filter(i=>(!k||i.k===k)&&feito(i)).reduce((s,i)=>s+i.h,0);
-// Ritmo: compara o item atual com o que o plano (1 h/dia a partir de 09/11/2026) indica para hoje.
+// Ritmo: compara o item atual com o que o plano (1 h/dia a partir do início da trilha) indica para hoje.
 function ritmo(){
   const hoje=agoraFor().data, a=atual();
   if(!a) return {txt:"Trilha concluída", cls:"rt-ok"};
@@ -170,7 +170,7 @@ function vHoje(){
   const hoje=agoraFor().data, a=atual();
   const ok=ITENS.filter(feito).length, hf=horasFeitas(), r=ritmo(), tp=tarefas().filter(x=>!x.feito);
   let titulo, sub;
-  if(!a){ titulo="Trilha concluída"; sub="Os 42 itens estão marcados como concluídos. Use o caderno para revisar."; }
+  if(!a){ titulo="Trilha concluída"; sub="Os "+ITENS.length+" itens estão marcados como concluídos. Use o caderno para revisar."; }
   else if(hoje<INICIO){ const dias=Math.ceil((msDe(INICIO,"00:00")-msDe(hoje,"00:00"))/864e5); titulo="A trilha começa "+(dias<=1?"amanhã":"em "+dias+" dias"); sub=fmtData(INICIO,true)+" · "+(CURSO.ritmoTxt||"1 hora por dia"); }
   else { titulo= itemD(a.id).st==="and"?"Estudando agora":"Próximo item"; sub=fmtData(hoje,true); }
   const d=a?itemD(a.id):{};
@@ -294,12 +294,12 @@ document.addEventListener("input",e=>{
 /* ============ AJUDA (textos da trilha) ============ */
 Object.assign(AJUDA,{
   hoje:{t:"Hoje",o:"O item da trilha em que você está (ou o próximo), seu progresso e as tarefas pendentes.",c:"Abra o curso na DIO, copie o prompt de estudo para estudar com o Claude e anote no campo “Anotação rápida”. Ao terminar, clique em “Concluí este item”: a trilha avança sozinha."},
-  kpiitens:{t:"Itens concluídos",o:"Quantos dos 42 itens da trilha você marcou como concluídos."},
-  kpihoras:{t:"Horas concluídas",o:"Soma das horas (informadas pela DIO) dos itens concluídos, das 384 do essencial.",c:"Projetos próprios contam 0 h aqui: são prática, fora da carga da DIO."},
-  kpiritmo:{t:"Ritmo do plano",o:"Compara o item em que você está com o que o plano (1 h por dia desde 09/11/2026) previa para hoje.",c:"“No ritmo” ou “Adiantado”: tudo certo. “Atrasado X sem.”: você está X semanas atrás do plano; não precisa correr, só manter a constância."},
+  kpiitens:{t:"Itens concluídos",o:"Quantos dos "+ITENS.length+" itens da trilha você marcou como concluídos."},
+  kpihoras:{t:"Horas concluídas",o:"Soma das horas (informadas pela DIO) dos itens concluídos, das "+ITENS.reduce((s,i)=>s+i.h,0)+" da trilha.",c:"Projetos próprios contam 0 h aqui: são prática, fora da carga da DIO."},
+  kpiritmo:{t:"Ritmo do plano",o:"Compara o item em que você está com o que o plano (1 h por dia desde "+INICIO.split("-").reverse().join("/")+") previa para hoje.",c:"“No ritmo” ou “Adiantado”: tudo certo. “Atrasado X sem.”: você está X semanas atrás do plano; não precisa correr, só manter a constância."},
   kpitar:{t:"Tarefas pendentes",o:"Tarefas ainda não marcadas como feitas.",c:"Crie na aba Tarefas, com fase e prazo."},
   rapida:{t:"Anotação rápida",o:"Campo para escrever enquanto estuda. Fica salvo no item atual.",c:"Escreva livremente. Aceita # título, - lista e **negrito**. Salva sozinho a cada pausa na digitação.",ex:"# Git\n- git init cria o repositório\n- **git status** mostra o que mudou"},
-  trilha:{t:"Trilha",o:"Os 42 itens na ordem de estudo, separados por fase, com a semana prevista no plano.",c:"Filtre pela fase nos botões. Clique num item para abrir: status, prompt de estudo, link da DIO, repositório e anotações. Marcas na linha: ★ importante, “nota” tem anotação, “repo” tem link, estudando/concluído."},
+  trilha:{t:"Trilha",o:"Os "+ITENS.length+" itens na ordem de estudo, separados por etapa, com a semana prevista no plano.",c:"Filtre pela fase nos botões. Clique num item para abrir: status, prompt de estudo, link da DIO, repositório e anotações. Marcas na linha: ★ importante, “nota” tem anotação, “repo” tem link, estudando/concluído."},
   item:{t:"Item da trilha",o:"Tudo de um item: status, prompt de estudo, repositório e anotações.",c:"A fazer / Estudando / Concluído: marca o progresso e guarda as datas. ★ Importante: destaca para revisar. As setas passam para o item anterior/seguinte."},
   prompt:{t:"Prompt de estudo",o:"Texto pronto para colar num chat novo do Claude: ele vira seu tutor daquele item e te guia num mini-projeto de portfólio.",c:"“Copiar prompt” e cole no Claude. Itens com conteúdo levantado já vêm completos; os outros pedem que você cole o sumário das aulas da DIO. “Ver / editar” permite colar um prompt novo, que fica salvo neste item."},
   flutuante:{t:"Bloco flutuante",o:"As anotações da fase numa janela pequena que fica por cima das outras telas do caderno e continua aberta quando você troca de aba.",c:"Arraste pela barra de cima para mover e pelo canto de baixo para mudar o tamanho. Troque o item na lista. – minimiza. ⧉ (Chrome e Edge no computador) solta o bloco numa janela que fica por cima de qualquer outra, como a aula da DIO. O texto é o mesmo da anotação do item e salva sozinho."},

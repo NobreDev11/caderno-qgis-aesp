@@ -6,7 +6,7 @@ Cadernos pessoais de estudo num só site, sem build e sem variáveis de ambiente
 |---|---|
 | `/` (`index.html`) | Entrada: login (mesmo e-mail e senha do portal ADMIN CBMCE) e uma aba por curso. |
 | `/qgis` (`qgis.html`) | Caderno do curso **Uso do QGIS como Estratégia de Segurança Pública** (AESP/CE, Turma 01/2026, Grupo 1, 09 a 18/11/2026). |
-| `/dio` (`dio.html`) | Caderno da **trilha DIO: do zero aos agentes de IA para dados** (42 itens em 7 fases, 1 h por dia desde 09/11/2026). |
+| `/dio` (`dio.html`) | Caderno da **trilha DIO: dados, processos e agentes de IA** (64 itens em 4 etapas, 1 h por dia desde 07/12/2026; trilha unificada em 02/12/2026, os 42 itens originais mantêm os códigos i01–i42). |
 
 ## Recursos comuns aos cadernos
 - **Bloco flutuante de anotações:** fica por cima das telas, continua aberto ao trocar de aba; ⧉ solta numa janela por cima de outros apps (Chrome/Edge no computador).

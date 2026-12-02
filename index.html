@@ -101,8 +101,8 @@ const SUPA_KEY="sb_publishable_MFrDp-4qr0yA2vyX1UJWOw_7RN7rdMX"; // chave public
 const CURSOS=[
   {k:"qgis", tabela:"caderno_notas", lsp:"caderno-qgis-aesp:", nome:"QGIS AESP", cor:"#0f6b5c", url:"/qgis", titulo:"Uso do QGIS como Estratégia de Segurança Pública",
    info:"AESP/CE · Turma 01/2026 · Grupo 1 · 09 a 18/11/2026 · 80 h/a", ini:"2026-11-09T07:30:00-03:00", fim:"2026-11-18T17:30:00-03:00"},
-  {k:"dio", lsp:"caderno-dio:", nome:"Trilha DIO", cor:"#5b3cc4", url:"/dio", titulo:"Trilha DIO: agentes de IA e dados",
-   info:"Do zero ao avançado · 42 itens em 7 fases · 1 h por dia desde 09/11/2026", tabela:"caderno_dio", itens:42, horas:384},
+  {k:"dio", lsp:"caderno-dio:", nome:"Trilha DIO", cor:"#5b3cc4", url:"/dio", titulo:"Trilha DIO: dados, processos e agentes de IA",
+   info:"Do zero ao avançado · 64 itens em 4 etapas · 1 h por dia desde 07/12/2026", tabela:"caderno_dio", itens:64, horas:467},
 ];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let sb=null, sessao=null, ABA=null, RES={};
@@ -237,7 +237,7 @@ function painel(c){
   const r=RES[c.k]||{};
   const kp = c.k==="qgis"
     ? `<div class="kpi"><b>80</b><span>horas-aula</span></div><div class="kpi"><b>9</b><span>disciplinas</span></div><div class="kpi"><b>8</b><span>dias de aula</span></div>`
-    : `<div class="kpi"><b>${r.ok??"–"}<span class="mono" style="font-size:14px">/${c.itens}</span></b><span>itens concluídos</span></div><div class="kpi"><b>7</b><span>fases</span></div><div class="kpi"><b>${c.horas}</b><span>horas no essencial</span></div>`;
+    : `<div class="kpi"><b>${r.ok??"–"}<span class="mono" style="font-size:14px">/${c.itens}</span></b><span>itens concluídos</span></div><div class="kpi"><b>4</b><span>etapas</span></div><div class="kpi"><b>${c.horas}</b><span>horas de curso</span></div>`;
   return `<section class="card curso" style="--c:${c.cor}" role="tabpanel" aria-labelledby="t-${c.k}">
     <div class="k">${esc(c.nome)}</div>
     <h2>${esc(c.titulo)}</h2>
